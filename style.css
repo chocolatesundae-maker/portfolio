@@ -1,0 +1,568 @@
+:root {
+    --white: #ffffff;
+    --nav-blue: #000080; /* Navy Blue */
+    --text-dark: #333333;
+    --gold: #d4af37;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #000;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* --- NAVIGATION --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.98); 
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    transition: color 0.4s ease;
+    position: relative;
+}
+
+.nav-links a.active {
+    color: var(--nav-blue) !important;
+    font-weight: 600;
+}
+
+/* --- HERO SECTION --- */
+.hero-cinematic {
+    height: 100vh;
+    width: 100%;
+    background: url('background.jpg') no-repeat center center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.main-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(40px, 8vw, 90px);
+    letter-spacing: 18px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: var(--white);
+    margin: 25px auto;
+    opacity: 0.8;
+}
+
+.description {
+    font-size: 12px;
+    letter-spacing: 4px;
+    line-height: 2.2;
+    font-weight: 300;
+    text-transform: uppercase;
+    max-width: 800px;
+    padding: 0 20px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.4s ease;
+    text-decoration: none;
+    z-index: 5;
+}
+
+.scroll-indicator:hover { background: white; }
+.scroll-indicator:hover .arrow-down::after { border-color: black; }
+
+.arrow-down::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(45deg);
+    display: block;
+    margin-top: -4px;
+}
+
+/* --- ABOUT SECTION (TWO-COLUMN) --- */
+.about-section {
+    padding: 120px 10%;
+    background-color: #fff;
+    color: #333;
+    scroll-margin-top: 80px;
+    overflow: hidden;
+}
+
+.about-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 80px; /* Space between image and text */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Image on Left - No Transition */
+.about-image {
+    flex: 1;
+    max-width: 45%;
+    opacity: 1; /* Keep visible */
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%);
+    display: block;
+}
+
+/* Text on Right - With Transition */
+.about-text {
+    flex: 1.2;
+}
+
+.about-title {
+    font-family: 'Newsreader', serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: #444;
+    margin-bottom: 10px;
+    
+    /* Animation start: slide in from right side */
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.small-divider {
+    width: 30px;
+    height: 2px;
+    background: #333;
+    margin-bottom: 30px;
+}
+
+.intro-bold {
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #222;
+    /* Animation start */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.about-text p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #555;
+    /* Animation start */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+/* Reveal Trigger */
+.about-section.revealed .about-title {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.about-section.revealed .intro-bold,
+.about-section.revealed .about-text p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered Delays */
+.about-section.revealed .intro-bold { transition-delay: 0.2s; }
+.about-section.revealed p:nth-of-type(1) { transition-delay: 0.3s; }
+.about-section.revealed p:nth-of-type(2) { transition-delay: 0.4s; }
+.about-section.revealed p:nth-of-type(3) { transition-delay: 0.5s; }
+
+.gold-text {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .about-container { flex-direction: column; }
+    .about-image, .about-text { max-width: 100%; }
+}
+
+/* --- WORK SECTION --- */
+.work-section {
+    padding: 120px 10%;
+    background-color: #fff; /* Stark White Background from CSS */
+    color: var(--text-dark); /* Dark text color from CSS */
+    scroll-margin-top: 80px; /* Space for fixed navbar */
+}
+
+.work-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header Styling */
+.work-header {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.work-prefix {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: var(--nav-blue); /* Navy Blue prefix like reference */
+    text-transform: uppercase;
+}
+
+.work-title {
+    font-family: 'Montserrat', sans-serif; /* Keep consistent sans-serif */
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.work-title em {
+    font-family: 'Newsreader', serif; /* Cinematic serif em phrase */
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold); /* Gold emphasis color from CSS */
+}
+
+.work-intro {
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #666; /* Subtler descriptive text */
+}
+
+/* --- SELECTED WORK SECTION (HORIZONTAL) --- */
+.work-section {
+    padding: 120px 10%;
+    background-color: #ffffff; /* Stark White Background from your CSS */
+    color: var(--text-dark); /* Dark text color from your CSS */
+    scroll-margin-top: 80px; /* Space for the fixed navbar */
+}
+
+.work-container {
+    max-width: 1300px; /* Slightly wider for the 3-column layout */
+    margin: 0 auto;
+}
+
+/* 1. Header & View All Link Styling */
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 70px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeeee; /* Minimalist separator line */
+}
+
+.selected-work-title {
+    font-family: 'Newsreader', serif; /* MatchingAbout/Hero title serif */
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    color: #333;
+    letter-spacing: -0.5px;
+}
+
+.view-all-link {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--nav-blue); /* Navy Blue accent color from your CSS */
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.view-all-link:hover {
+    letter-spacing: 3px; /* Subtle expansion on hover */
+    color: var(--text-dark); /* Turns dark on hover */
+}
+
+/* 2. Gallery Grid (Flexbox) */
+.project-gallery {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Precise gap from the reference structure */
+}
+
+.gallery-item {
+    flex: 1; /* Each item takes up 1/3rd of the container */
+    max-width: calc(33.33% - 20px);
+    cursor: pointer;
+    text-decoration: none; /* In case you make the whole item a link */
+    color: inherit;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+    .gallery-item a {
+        text-decoration: none;
+        display: block; /* Makes the link cover the whole image area */
+        color: inherit;
+    }
+
+/* Premium Hover Effect: Whole item lifts slightly */
+.gallery-item:hover {
+    transform: translateY(-10px);
+}
+
+/* 3. Image Styling & Aspect Ratio */
+.gallery-image-wrapper {
+    width: 100%;
+    /* Modern aspect-ratio property (16:9 like the reference) */
+    aspect-ratio: 16 / 9;
+    overflow: hidden; /* Contains the image zoom */
+    background-color: #f7f7f7; /* Placeholder color before image loads */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Minimalist subtle shadow */
+    transition: box-shadow 0.4s ease;
+    border-radius: 4px; /* Optional: very slight rounding */
+}
+
+.gallery-item:hover .gallery-image-wrapper {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1); /* Shadow grows on hover */
+}
+
+.gallery-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents image stretching */
+    display: block;
+    
+    transition: filter 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Item Hover Effect: Image zooms slightly and turns to full color */
+.gallery-item:hover img {
+    transform: scale(1.05); /* Slow intentional zoom */
+    filter: grayscale(0%); /* Optional: fade into color */
+}
+
+/* 4. Text Meta Styling (Title and Type) */
+.gallery-text-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding: 0 5px; /* Alignment fine-tuning */
+}
+
+.gallery-project-name {
+    font-family: 'Newsreader', serif; /* Use About Title serif */
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 400;
+    color: #222;
+}
+
+.gallery-project-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999; /* Subtle descriptive text color */
+    font-weight: 500;
+    text-align: right;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    .project-gallery {
+        flex-direction: column; /* Stacks projects on top of each other on mobile */
+        gap: 50px;
+    }
+    .gallery-item {
+        max-width: 100%; /* Resets full width on phones */
+    }
+    .work-header {
+        margin-bottom: 40px;
+    }
+
+}
+
+/* --- CONTACT SECTION --- */
+.contact-section {
+    padding: 120px 10% 60px 10%;
+    background-color: #ffffff; /* Consistent white background */
+    color: var(--text-dark);
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Header Styling */
+.contact-prefix {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--nav-blue); /* Navy Blue accent */
+    display: block;
+    margin-bottom: 20px;
+}
+
+.contact-main-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+}
+
+.contact-main-title em {
+    font-family: 'Newsreader', serif; /* Cinematic serif */
+    font-style: italic;
+    color: var(--gold); /* Gold accent */
+}
+
+.contact-subtitle {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 80px auto;
+    line-height: 1.6;
+}
+
+/* Contact Grid - Border System */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    border: 1px solid #eeeeee; /* Outside border */
+}
+
+.contact-card {
+    padding: 60px 40px;
+    text-align: left;
+    border: 0.5px solid #eeeeee; /* Grid lines */
+    transition: background 0.4s ease;
+}
+
+.contact-card:hover {
+    background-color: #fafafa; /* Subtle hover lift */
+}
+
+.card-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.card-link, .card-static {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: color 0.3s ease;
+}
+
+.card-link:hover {
+    color: var(--nav-blue); /* Hover effect using Navy */
+}
+
+/* Footer Section */
+.contact-footer {
+    margin-top: 100px;
+}
+
+.salamat-text {
+    font-family: 'Newsreader', serif;
+    font-size: 80px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.thanks-note {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr; /* Stacks to one column on mobile */
+    }
+    
+    .contact-card {
+        padding: 40px 20px;
+    }
+
+    .salamat-text {
+        font-size: 60px;
+    }
+}
